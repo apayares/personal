@@ -2790,7 +2790,7 @@ form textarea {
  ------------------------------------------------------------------------------ */
 /*--------- Abstracts variable ---------- */
 .dark-mode {
-  --Bg-dark: #f8f7f4;
+  --Bg-dark: #fdf7f1; /* #f8f7f4; */
   --Bg-linear: #ffffff;
   --Bg-linear-2: #ffffff;
   --Text-light: #121212;

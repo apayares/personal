@@ -106,29 +106,40 @@
         }
     };
 
-    /* switchMode
-  ------------------------------------------------------------------------------------- */
-    const switchMode = () => {
-        const $toggles = $(".toggle-switch-mode");
-        const $body = $("body");
+    const applyLogo = (isDark) => {
         const $logoHeader = $(".main-logo");
         const $logoMobile = $("#logo_header_mobile");
         const tflight = $logoHeader.data("light");
         const tfdark = $logoHeader.data("dark");
 
+        const src = isDark ? tflight : tfdark;
+        $logoHeader.attr("src", src);
+        $logoMobile.attr("src", src);
+    };
+
+    const updateToggles = (isDark) => {
+        const $toggles = $(".toggle-switch-mode");
+
+        $toggles.each(function () {
+            $(this).toggleClass("active", isDark);
+        });
+    };
+
+    const doModeSiwtch = (isDark) => {
+        const $body = $("body");
+        $body.toggleClass("dark-mode", isDark);
+        updateToggles(isDark);
+        applyLogo(isDark);
+        localStorage.setItem("darkMode", isDark ? "enabled" : "disabled");
+    };
+
+    /* switchMode
+  ------------------------------------------------------------------------------------- */
+    const switchMode = () => {
+        const $toggles = $(".toggle-switch-mode");
+        const $body = $("body");
+        
         if (!$toggles.length) return;
-
-        const applyLogo = (isDark) => {
-            const src = isDark ? tflight : tfdark;
-            $logoHeader.attr("src", src);
-            $logoMobile.attr("src", src);
-        };
-
-        const updateToggles = (isDark) => {
-            $toggles.each(function () {
-                $(this).toggleClass("active", isDark);
-            });
-        };
 
         const savedMode = localStorage.getItem("darkMode");
         const defaultMode = $body.data("default-mode") || "light";
@@ -143,10 +154,7 @@
         $toggles.on("click", function () {
             const isDark = !$body.hasClass("dark-mode");
 
-            $body.toggleClass("dark-mode", isDark);
-            updateToggles(isDark);
-            applyLogo(isDark);
-            localStorage.setItem("darkMode", isDark ? "enabled" : "disabled");
+            doModeSiwtch(isDark);
         });
     };
 
@@ -323,7 +331,7 @@
   -------------------------------------------------------------------------*/
     const spliting = () => {
         if ($(".splitting").length) {
-            Splitting();
+            //Splitting();
         }
     };
 
@@ -387,5 +395,6 @@
         preventDefault();
         spliting();
         handleSidebar();
+        doModeSiwtch(true);
     });
 })(jQuery);
